@@ -1,0 +1,13 @@
+<?php
+// PAGE PRODUIT : charge un produit depuis l'API FORME.
+
+require_once __DIR__.'/includes/auth.php';
+requireLogin();
+
+$id=$_GET['id']??'';
+$product=$id!==''?catalogProductById($id):null;
+if(!$product){header('Location:index.php');exit;}
+$price=(float)$product['price'];
+
+function pe($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
+?><!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= pe($product['name']) ?> — FORME</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="modern.css"><link rel="stylesheet" href="navbar.css"></head><body class="site-body"><div class="modern-shell"><?php include __DIR__.'/includes/header.php'; ?><main><section class="detail-modern"><div class="detail-visual"><img src="<?= pe($product['image_url']) ?>" alt="<?= pe($product['name']) ?>"></div><div class="detail-copy"><span class="eyebrow-modern"><?= pe($product['category']) ?> / FORME essentials</span><h1><?= pe($product['name']) ?></h1><p class="detail-price">$<?= number_format($price,2) ?></p><p class="detail-description"><?= pe($product['description']) ?></p><div class="option-row" id="product-options"><button type="button" class="active" data-option="Standard">Standard</button><button type="button" data-option="Essential">Essential</button></div><button class="button-modern detail-add" id="detail-add">ADD TO BAG · $<?= number_format($price,2) ?></button><span class="stock-label">● <?= (int)$product['quantity'] ?> in stock</span><div class="detail-benefits"><div><b>Built to last</b><br><span>Durable materials</span></div><div><b>Easy movement</b><br><span>Designed for daily use</span></div><div><b>30-day returns</b><br><span>Try it with confidence</span></div></div></div></section></main></div><?php include __DIR__.'/includes/footer.php'; ?><script src="php-app.js"></script><script>let selectedProductOption='Standard';document.querySelectorAll('#product-options [data-option]').forEach(button=>button.onclick=()=>{document.querySelectorAll('#product-options [data-option]').forEach(option=>option.classList.remove('active'));button.classList.add('active');selectedProductOption=button.dataset.option});document.getElementById('detail-add').onclick=async()=>{const c=JSON.parse(localStorage.getItem('forme-cart')||'{}'),o=JSON.parse(localStorage.getItem('forme-options')||'{}'),id=<?= json_encode($product['id']) ?>,stock=<?= (int)$product['quantity'] ?>;if((c[id]||0)>=stock){alert('Stock insuffisant');return}c[id]=(c[id]||0)+1;o[id]=selectedProductOption;if(window.syncCart)await window.syncCart(c,o);location.reload();};</script></body></html>

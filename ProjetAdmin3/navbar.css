@@ -1,0 +1,4 @@
+/* UI NAVBAR : styles indépendants de la logique PHP et de l’API. */
+.modern-nav a{position:relative;padding:10px 0}.modern-nav a.active-nav{color:var(--orange)}.modern-nav a.active-nav:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange)}
+.hero-modern.theme-strength{background:#e9dfd2}.hero-modern.theme-strength .hero-kicker{color:#7b5b35}.hero-modern.theme-movement{background:#dbe6df}.hero-modern.theme-movement .hero-kicker{color:#47785a}.hero-modern.theme-accessories{background:#e7e2d8}.hero-modern.theme-accessories .hero-kicker{color:#b34b28}.hero-modern.theme-new{background:#ead9cb}.hero-modern.theme-sale{background:#e1e6c7}.hero-modern.theme-sale .hero-tag{background:#f15a29;color:#fff}.hero-modern.theme-all{background:#dce4d6}
+.navbar-hero-badge{display:inline-flex;align-items:center}.modern-card-image{position:relative}
